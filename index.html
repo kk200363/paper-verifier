@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>科学论断证据核验</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./workspace.css">
+  <script type="module" src="./workspace.js?v=public-r3"></script>
+</head>
+<body>
+<header><div class="brand"><span aria-hidden="true">E</span>科学论断证据核验</div><span id="health" role="status">正在检查分析服务</span></header>
+<main>
+  <h1>对照论文，核验你的理解</h1>
+  <p class="lead" id="workflow">写下你从论文中读到的结论。系统将其整理为英文命题，并逐篇列出判断理由和原文依据。</p>
+  <p><a id="fullPdf" hidden>单篇 PDF 完整核验（大文件、双路解析、结果下载）</a></p>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="materials">
+      <h2 id="materials">分析材料</h2>
+      <form id="form"><fieldset id="controls">
+        <label for="understanding">你对论文的理解</label>
+        <textarea id="understanding" required rows="4" placeholder="用中文或英文描述一条理解，尽量写清研究对象、比较条件和结果。"></textarea>
+        <label class="check"><input type="checkbox" id="directClaim"> 我已写好英文命题，直接核验原句</label>
+        <label for="paper">待核验论文 <small>PDF</small></label>
+        <input type="file" id="paper" accept=".pdf,application/pdf" required>
+        <label class="check"><input type="checkbox" id="ocr"> 对无文字层的页面启用中英文 OCR</label>
+        <label for="library">相关论文库 <small>可选，可多选</small></label>
+        <input type="file" id="library" multiple accept=".pdf,.txt,.md,.json,.jsonl">
+        <p class="hint">默认只核验上面的待核验论文。如需对照其他资料，可自行导入；系统只从你导入的资料中选取最多五篇。</p>
+        <div class="buttons"><button type="submit" class="primary" id="analyze">开始分析</button><button type="button" id="preview">检查提取文字</button></div>
+      </fieldset></form>
+      <p id="progress" role="status" aria-live="polite"></p>
+      <div id="extract"></div>
+    </section>
+    <section class="panel output" aria-labelledby="resultTitle">
+      <div class="result-head"><h2 id="resultTitle">核验记录</h2><div><select id="format" aria-label="报告格式"><option value="md">Markdown</option><option value="json">JSON</option></select> <button type="button" id="export" disabled>导出报告</button></div></div>
+      <div id="results" aria-busy="false"><p class="empty">分析完成后，可在这里核对生成的命题、逐篇判断和证据页码。</p></div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
+
